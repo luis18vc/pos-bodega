@@ -1,50 +1,65 @@
-# Welcome to your Expo app 👋
+# 🛒 POS Bodega
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Un sistema de Punto de Venta (POS) móvil y moderno diseñado especialmente para bodegas y pequeños comercios. Construido con React Native, Expo y Firebase, este proyecto facilita la gestión de ventas, inventario y facturación rápida utilizando escaneo de códigos de barras.
 
-## Get started
+## ✨ Características Principales
 
-1. Install dependencies
+- **Gestión de Productos**: Añade, edita y elimina productos de tu inventario.
+- **Escáner de Código de Barras**: Integración con la cámara del dispositivo para agregar productos al carrito de forma rápida y sin errores.
+- **Carrito de Compras**: Interfaz intuitiva para manejar las compras de los clientes, modificar cantidades y calcular el total en tiempo real.
+- **Registro de Ventas**: Historial detallado de todas las ventas realizadas, almacenado de forma segura en la nube.
+- **Sincronización en la Nube**: Utiliza Firebase Firestore para garantizar que los datos estén siempre sincronizados y disponibles.
 
+## 🛠️ Tecnologías Utilizadas
+
+- **Frontend**: React Native, Expo (Expo Router para la navegación).
+- **Backend / Base de Datos**: Firebase (Firestore).
+- **Lenguaje**: TypeScript.
+- **Navegación**: React Navigation (Bottom Tabs).
+- **Hardware Integrado**: `expo-camera` para el escaneo de códigos de barras.
+
+## 🚀 Instalación y Uso Local
+
+Sigue estos pasos para ejecutar el proyecto en tu entorno local:
+
+1. **Clona este repositorio**:
+   ```bash
+   git clone https://github.com/tu-usuario/pos-bodega.git
+   cd pos-bodega
+   ```
+
+2. **Instala las dependencias**:
    ```bash
    npm install
    ```
 
-2. Start the app
+3. **Configura Firebase**:
+   - Crea un proyecto en [Firebase Console](https://console.firebase.google.com/).
+   - Habilita **Firestore Database**.
+   - Copia tus credenciales de configuración web de Firebase.
+   - Abre el archivo `firebase/config.ts` e ingresa tus credenciales en el objeto `firebaseConfig`:
+     ```typescript
+     const firebaseConfig = {
+       apiKey: "TU_API_KEY",
+       authDomain: "TU_AUTH_DOMAIN",
+       projectId: "TU_PROJECT_ID",
+       storageBucket: "TU_STORAGE_BUCKET",
+       messagingSenderId: "TU_MESSAGING_SENDER_ID",
+       appId: "TU_APP_ID"
+     };
+     ```
 
+4. **Ejecuta la aplicación**:
    ```bash
    npx expo start
    ```
+   Puedes usar la aplicación **Expo Go** en tu dispositivo físico (iOS o Android) escaneando el código QR, o correrlo en un emulador.
 
-In the output, you'll find options to open the app in a
+## 🛡️ Notas de Seguridad y Privacidad
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- Las variables de entorno y las credenciales de Firebase **no se suben al repositorio** (están en blanco en el código fuente).
+- La configuración está lista para ser desplegada en entornos públicos de forma segura, siempre y cuando mantengas seguras las reglas de seguridad de Firestore (Firestore Rules).
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## 📄 Licencia
 
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Este proyecto es de código abierto. Siéntete libre de utilizarlo y modificarlo para tus propias necesidades.
